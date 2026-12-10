@@ -2,7 +2,8 @@
 
 <!-- Set the page title -->
 {% block pageTitle %}
-  Was your total take-home pay for your last Universal Credit period {% if data['universal-credit-claim'] == "yes" %}£935{% endif %}{% if data['universal-credit-claim'] == "no" %}£435{% endif %} or less?
+Was your total take-home pay for your last Universal Credit period {% if data['universal-credit-claim'] == "yes"
+%}£935{% endif %}{% if data['universal-credit-claim'] == "no" %}£435{% endif %} or less?
 {% endblock %}
 
 <!-- For the skip link -->
@@ -11,10 +12,10 @@
 
 <style>
   /* new skip link format*/
-.nhsuk-skip-link:focus {
-  display: block;
-  position: static;
-}
+  .nhsuk-skip-link:focus {
+    display: block;
+    position: static;
+  }
 </style>
 
 {% endblock %}
@@ -22,10 +23,10 @@
 <!-- For adding a breadcrumb -->
 <!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs -->
 {% block beforeContent %}
-  {{ backLink({
-    "href": 'javascript:history.go(-1);',
-    "text": "Back"
-  }) }}
+{{ backLink({
+"href": 'javascript:history.go(-1);',
+"text": "Back"
+}) }}
 {% endblock %}
 
 <!-- For adding a back link -->
@@ -39,64 +40,53 @@
 
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
+    <form action="universal-credit-claim" method="post">
 
-    
-    {% if data['partner'] == "yes" %}
+
+      {% if data['partner'] == "yes" %}
 
       <!-- HAS PARTNER -->
-      {% set H1 = "Did you and your partner have a combined total take-home pay of " %}
-      {% if data['universal-credit-claim'] == "yes" %}
-        {% set H1 = H1 + "£935 or less in your last Universal Credit period?" %}
+      {% set radio = "935" %}
+
       {% else %}
-        {% set H1 = H1 + "£435 or less in your last Universal Credit period?" %}
+      {% set radio = "435 " %}
       {% endif %}
 
-    {% else %}
+      <fieldset class="nhsuk-fieldset">
+        <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--l">
+          <span class="nhsuk-caption-l">Benefits</span>
+          <h2> What was your total take-home pay for this period (as shown on your latest Universal Credit
+            statement)?</h2>
+        </legend>
 
-      <!-- SINGLE -->
-      {% set H1 = "Was your total take-home pay for your last Universal Credit period " %}
-      {% if data['universal-credit-claim'] == "yes" %}
-        {% set H1 = H1 + "£935 or less?" %}
-      {% else %}
-        {% set H1 = H1 + "£435 or less?" %}
-      {% endif %}
 
-    {% endif %}
+        <div class="nhsuk-form-group">
 
-    <span class="nhsuk-caption-l">Benefits</span>
+          <div class="nhsuk-radios" data-module="nhsuk-radios">
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="example-hints" name="universal-credit-take-home-pay" type="radio"
+                value="yes">
+              <label class="nhsuk-label nhsuk-radios__label" for="example-hints">
+                {{ radio }} or less
+              </label>
+            </div>
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="example-hints-2" name="universal-credit-take-home-pay" type="radio"
+                value="no">
+              <label class="nhsuk-label nhsuk-radios__label" for="example-hints-2">
+                More than {{ radio }}
+              </label>
+            </div>
+          </div>
+        </div>
 
-    {{ radios({
-      "idPrefix": "universal-credit-take-home-pay",
-      "name": "universal-credit-take-home-pay",
-      "fieldset": {
-        legend: {
-          text: H1,
-          classes: "nhsuk-fieldset__legend--l",
-          isPageHeading: true
-        }
-      },
-      "hint": {
-        "html": "
-          <div class='nhsuk-hint' style='margin-bottom: 20px;'>Total take-home pay is used to work out your Universal Credit payments.</div>
-          <div class='nhsuk-hint' style='margin-bottom: 20px;'>It is shown on your statement as 'Your total take-home pay for this period'.</div>
-          <div class='nhsuk-hint' style='margin-bottom: 20px;'>If you don't work, your total take-home pay will be £0.</div>
-        "
-      },
-      "items": [
-        {
-          "value": "yes",
-          "text": "Yes"
-        },
-        {
-          "value": "no",
-          "text": "No"
-        }
-      ]
-    }) }}
+      </fieldset>
 
-    {{ button({
+      {{ button({
       "text": "Continue"
-    }) }}
+      }) }}
+    </form>
+    <!-- End of content -->
 
   </div>
 </div>
